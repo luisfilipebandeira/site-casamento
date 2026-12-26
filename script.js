@@ -58,12 +58,51 @@ form.addEventListener('submit', (event) => {
 submit.disabled = false;
 
 const photoViewer = document.querySelector('#foto-ampliada');
+const galleryStrip = document.querySelector('#faixa-galeria');
+const galleryControls = document.querySelector('.gallery-controls');
+
+galleryControls.addEventListener('click', (event) => {
+  const button = event.target.closest('[data-gallery-step]');
+  if (!button) return;
+  galleryStrip.scrollBy({
+    left: Number(button.dataset.galleryStep) * galleryStrip.clientWidth * 0.8,
+    behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+  });
+});
+galleryControls.hidden = false;
 
 if (typeof photoViewer.showModal === 'function') {
   const stage = photoViewer.querySelector('.photo-stage');
   const viewerImage = document.createElement('img');
   stage.append(viewerImage);
+  const photoNavigation = photoViewer.querySelector('.photo-navigation');
+  const photoCount = photoNavigation.querySelector('p');
+  const galleryLinks = Array.from(document.querySelectorAll('#galeria .photo-link'));
   let photoOpener;
+  let galleryIndex = -1;
+
+  function displayPhoto(link) {
+    const image = link.querySelector('img');
+    viewerImage.alt = image.alt;
+    viewerImage.src = image.currentSrc || link.href;
+  }
+
+  function moveGallery(step) {
+    if (galleryIndex < 0) return;
+    galleryIndex = (galleryIndex + step + galleryLinks.length) % galleryLinks.length;
+    displayPhoto(galleryLinks[galleryIndex]);
+    photoCount.textContent = `${galleryIndex + 1} de ${galleryLinks.length}`;
+  }
+
+  photoNavigation.querySelectorAll('[data-step]').forEach((button) => {
+    button.addEventListener('click', () => moveGallery(Number(button.dataset.step)));
+  });
+
+  photoViewer.addEventListener('keydown', (event) => {
+    if (galleryIndex < 0 || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+    event.preventDefault();
+    moveGallery(event.key === 'ArrowLeft' ? -1 : 1);
+  });
 
   document.querySelectorAll('.photo-link').forEach((link) => {
     const photo = link.querySelector('img');
@@ -75,8 +114,10 @@ if (typeof photoViewer.showModal === 'function') {
       if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || photoViewer.open) return;
 
       photoOpener = link;
-      viewerImage.alt = photo.alt;
-      viewerImage.src = photo.currentSrc || link.href;
+      galleryIndex = galleryLinks.indexOf(link);
+      photoNavigation.hidden = galleryIndex < 0;
+      photoCount.textContent = galleryIndex < 0 ? '' : `${galleryIndex + 1} de ${galleryLinks.length}`;
+      displayPhoto(link);
       photoViewer.showModal();
       event.preventDefault();
     });
@@ -117,11 +158,12 @@ if ('IntersectionObserver' in window) {
     if (!sectionsToReveal.has(section)) sectionsToReveal.set(section, []);
     sectionsToReveal.get(section).push(element);
   }
+  sectionsToReveal.set(document.querySelector('.site-footer'), []);
 
   let frame;
   function revealSections() {
     frame = undefined;
-    const revealThreshold = mobileHeader.matches ? 0.4 : 0.5;
+    const revealThreshold = mobileHeader.matches ? 0.3 : 0.5;
     const top = headerBar.hidden ? 0 : headerBar.getBoundingClientRect().bottom;
     const availableHeight = window.innerHeight - top;
     for (const [section, elements] of sectionsToReveal) {
@@ -130,6 +172,7 @@ if ('IntersectionObserver' in window) {
       if (visibleHeight < revealThreshold * Math.min(bounds.height, availableHeight)) continue;
 
       for (const element of elements) element.classList.add('is-visible');
+      section.classList.add('flowers-visible');
       sectionsToReveal.delete(section);
     }
   }

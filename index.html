@@ -67,7 +67,7 @@
     <!-- GALERIA: as fotos são exibidas na proporção original. -->
     <section class="gallery section shell" id="galeria" aria-labelledby="titulo-galeria">
       <h2 id="titulo-galeria" data-reveal>Galeria de <em>fotos.</em></h2>
-      <div class="gallery-grid">
+      <div class="gallery-grid" id="faixa-galeria">
         <a class="photo-link gallery-feature" href="assets/fotos-web/capa.jpg" data-reveal>
           <img src="assets/fotos-web/capa.jpg" width="1800" height="1200" loading="lazy" decoding="async" alt="O casal, de costas, contempla a cidade do alto de um terraço.">
         </a>
@@ -83,6 +83,19 @@
         <a class="photo-link" href="assets/fotos-web/galeria-terraco.jpg" data-reveal>
           <img src="assets/fotos-web/galeria-terraco.jpg" width="720" height="1080" loading="lazy" decoding="async" alt="O casal abraçado e sorrindo para a câmera no terraço.">
         </a>
+        <a class="photo-link" href="assets/fotos-web/galeria-retrato.jpg" data-reveal>
+          <img src="assets/fotos-web/galeria-retrato.jpg" width="720" height="1080" loading="lazy" decoding="async" alt="Retrato do casal no terraço sob um céu nublado.">
+        </a>
+        <a class="photo-link" href="assets/fotos-web/galeria-arcos.jpg" data-reveal>
+          <img src="assets/fotos-web/galeria-arcos.jpg" width="720" height="1080" loading="lazy" decoding="async" alt="O casal abraçado diante de um arco branco.">
+        </a>
+        <a class="photo-link" href="assets/fotos-web/galeria-colunas.jpg" data-reveal>
+          <img src="assets/fotos-web/galeria-colunas.jpg" width="810" height="1080" loading="lazy" decoding="async" alt="O casal diante de colunas, olhando na mesma direção.">
+        </a>
+      </div>
+      <div class="gallery-controls" hidden>
+        <button type="button" data-gallery-step="-1" aria-controls="faixa-galeria" aria-label="Voltar na galeria">←</button>
+        <button type="button" data-gallery-step="1" aria-controls="faixa-galeria" aria-label="Avançar na galeria">→</button>
       </div>
     </section>
 
@@ -159,6 +172,11 @@
       <button type="submit" class="photo-viewer-close" autofocus>Fechar <span aria-hidden="true">×</span></button>
     </form>
     <div class="photo-stage"></div>
+    <div class="photo-navigation" hidden>
+      <button type="button" data-step="-1" aria-label="Foto anterior">←</button>
+      <p aria-live="polite"></p>
+      <button type="button" data-step="1" aria-label="Próxima foto">→</button>
+    </div>
   </dialog>
 </body>
 </html>
