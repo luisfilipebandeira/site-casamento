@@ -245,13 +245,22 @@ h2 { margin-top: .65rem; font-size: clamp(3rem, 6.5vw, 6.7rem); line-height: .95
 .event-heading { text-align: center; }
 .event-heading .eyebrow { justify-content: center; }
 .event-details {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  margin-top: clamp(2rem, 5vw, 4rem);
-  border-block: 1px solid var(--gold-line);
+  gap: clamp(1.5rem, 4vw, 3rem);
+  max-width: 64rem;
+  margin: clamp(2rem, 4vw, 3.25rem) auto 0;
 }
-.event-details > div { padding: 1.5rem 1rem; text-align: center; }
-.event-details > div + div { border-left: 1px solid var(--gold-fine); }
+.event-details::before {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 50%;
+  border-inline-start: 1px solid var(--gold-fine);
+  pointer-events: none;
+  content: "";
+}
+.event-details > div { padding-inline: .75rem; text-align: center; }
 .event-details dt { margin-bottom: .5rem; color: var(--rose); font-size: .73rem; font-weight: 750; letter-spacing: .13em; text-transform: uppercase; }
 .event-details dd { font: clamp(1.3rem, 2.65vw, 2.2rem)/1.15 var(--serif); }
 .event-details .detail-note { margin-top: .55rem; color: var(--muted); font: .85rem/1.45 var(--sans); }
@@ -287,12 +296,27 @@ h2 { margin-top: .65rem; font-size: clamp(3rem, 6.5vw, 6.7rem); line-height: .95
 }
 .arrival-route:hover { color: var(--rose-dark); text-decoration-color: currentColor; }
 .arrival-map { width: min(100%, 39rem); justify-self: center; }
-.arrival-map .photo-link { padding: .4rem; border: 1px solid var(--gold-line); background: var(--paper); }
-.arrival-map .photo-link::after { content: none; }
+.arrival-map-link { display: block; padding: .4rem; border: 1px solid var(--gold-line); background: var(--paper); }
 .arrival-map figcaption { margin-top: .35rem; color: var(--muted); font-size: .78rem; text-align: center; }
 
 .rsvp { border-block: 1px solid var(--gold-fine); background: var(--blush); }
 .rsvp-copy > p:not(.eyebrow) { color: var(--muted); }
+.countdown:not([hidden]) {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  max-width: 24rem;
+  border-block: 1px solid var(--gold-line);
+  text-align: center;
+}
+.countdown > div { padding: .6rem .15rem; }
+.countdown > div + div { border-inline-start: 1px solid var(--gold-fine); }
+.countdown strong {
+  display: block;
+  color: var(--rose);
+  font: 400 clamp(1.55rem, 3vw, 2.6rem)/1.1 var(--serif);
+  font-variant-numeric: tabular-nums;
+}
+.countdown span { color: var(--muted); font-size: .72rem; }
 .rsvp-form {
   padding: clamp(1.25rem, 3.5vw, 3rem);
   border: 1px solid var(--gold-line);
@@ -318,7 +342,23 @@ h2 { margin-top: .65rem; font-size: clamp(3rem, 6.5vw, 6.7rem); line-height: .95
   text-wrap: balance;
 }
 
-:is(.story, .gallery, .event, .rsvp, .site-footer) { position: relative; }
+:is(.story, .gallery, .event, .arrival, .rsvp, .site-footer) {
+  position: relative;
+}
+:is(.story, .arrival, .rsvp) {
+  isolation: isolate;
+}
+:is(.story, .arrival, .rsvp)::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: url("assets/estampa-lirios.jpg") center top / clamp(20rem, 45vw, 38rem) auto repeat;
+  opacity: .27;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  content: "";
+}
+.arrival::after { opacity: .18; }
 :is(.story, .gallery, .event, .rsvp, .site-footer)::before {
   position: absolute;
   inset-block-start: .35rem;
@@ -507,20 +547,28 @@ html:has(.photo-viewer[open]) { overflow: hidden; }
   .site-header nav a { padding-inline: .5rem; }
   .menu-toggle:not([hidden])[aria-expanded="false"] ~ nav { display: none; }
   .story-grid, .rsvp-grid, .event-details { grid-template-columns: minmax(0, 1fr); }
+  .event-details::before { display: none; }
+  .hero {
+    grid-template-rows: minmax(0, 1fr);
+    height: 100svh;
+    height: 100dvh;
+    border-block-start: 1px solid var(--gold-line);
+  }
+  .cover-frame { height: 100%; }
   .hero-title { padding-top: clamp(1.5rem, 8vw, 3.25rem); }
-  .hero-title .eyebrow { font-size: .62rem; letter-spacing: .12em; }
+  .hero-title .eyebrow { font-size: clamp(.9rem, 3.6vw, 1.25rem); letter-spacing: .12em; }
   .hero-title .rule { width: 1rem; }
+  .hero-monogram { font-size: clamp(2.7rem, 11vw, 4.3rem); line-height: 1.02; }
   .hero-monogram img {
-    width: clamp(2.35rem, 10vw, 3.5rem);
+    width: clamp(2.7rem, 12vw, 4rem);
     filter: brightness(0) invert(.79) sepia(.35) saturate(1.5);
   }
   .hero-monogram span { text-shadow: 0 1px 5px #211a1a99; }
   .cover-frame::before {
     background: linear-gradient(180deg, #211a1ac2 0%, #211a1aa8 23%, #211a1a40 34%, transparent 44%);
   }
-  .cover img { aspect-ratio: 2 / 3; object-fit: contain; }
+  .cover img { height: 100%; aspect-ratio: auto; object-fit: cover; }
   .story-copy { grid-row: 1; }
-  .event-details > div + div { border-left: 0; border-top: 1px solid var(--gold-fine); }
   .arrival { padding-inline: 0; }
   .arrival-copy { padding-inline: 1rem; }
   .site-footer { column-gap: .75rem; }

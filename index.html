@@ -59,7 +59,6 @@
           <p class="eyebrow"><span class="rule" aria-hidden="true"></span> Nossa história</p>
           <h2 id="titulo-historia">De conversa <em>em conversa.</em></h2>
           <p>Uma troca de mensagens despretensiosas virou, aos poucos, uma conversa de todos os dias. Desde então, fomos descobrindo a alegria de contar as pequenas coisas um ao outro. Com o tempo, a vontade de continuar a conversa cresceu junto com a vontade de dividir a vida.</p>
-          <p class="annotation">Sugestão de texto para revisão</p>
         </div>
       </div>
     </section>
@@ -92,6 +91,9 @@
         <a class="photo-link" href="assets/fotos-web/galeria-colunas.jpg" data-reveal>
           <img src="assets/fotos-web/galeria-colunas.jpg" width="810" height="1080" loading="lazy" decoding="async" alt="O casal diante de colunas, olhando na mesma direção.">
         </a>
+        <a class="photo-link" href="assets/fotos-web/capa-mobile-8630.jpg" data-reveal>
+          <img src="assets/fotos-web/capa-mobile-8630.jpg" width="1200" height="1800" loading="lazy" decoding="async" alt="O casal caminha de mãos dadas no terraço, com a cidade ao fundo.">
+        </a>
       </div>
       <div class="gallery-controls" hidden>
         <button type="button" data-gallery-step="-1" aria-controls="faixa-galeria" aria-label="Voltar na galeria">←</button>
@@ -108,7 +110,7 @@
       <dl class="event-details" data-reveal>
         <div>
           <dt>Quando</dt>
-          <dd><time datetime="2027-05-22T16:30">22 de maio de 2027</time></dd>
+          <dd><time id="data-casamento" datetime="2027-05-22T16:30:00-03:00">22 de maio de 2027</time></dd>
           <dd class="detail-note">Sábado, às 16h30</dd>
         </div>
         <div>
@@ -123,10 +125,10 @@
           <h3 id="titulo-chegada">Como <em>chegar</em></h3>
           <p>A Estância Luz fica a cerca de 14 km de Paraíso do Tocantins. A rota mostrada tem 14,3 km.</p>
           <p>Antes de sair, confira no Google Maps o ponto de chegada da rota.</p>
-          <a class="arrival-route" href="https://maps.app.goo.gl/rBoubT2bdy89vSaU7">Ver rota no Google Maps <span aria-hidden="true">↗</span></a>
+          <a class="arrival-route" href="https://maps.app.goo.gl/rBoubT2bdy89vSaU7" target="_blank" rel="noopener" aria-label="Ver rota no Google Maps (abre em nova aba)">Ver rota no Google Maps <span aria-hidden="true">↗</span></a>
         </div>
         <figure class="arrival-map">
-          <a class="photo-link" href="assets/rota-maps.png">
+          <a class="arrival-map-link" href="https://maps.app.goo.gl/rBoubT2bdy89vSaU7" target="_blank" rel="noopener" aria-label="Abrir rota para a Estância Luz no Google Maps (abre em nova aba)">
             <img src="assets/rota-maps.png" width="1172" height="1052" loading="lazy" decoding="async" alt="Trajeto de 14,3 km de Paraíso do Tocantins até a Estância Luz, passando pela TO-080.">
           </a>
           <figcaption>Captura do Google Maps</figcaption>
@@ -140,6 +142,12 @@
         <div class="rsvp-copy" data-reveal>
           <p class="eyebrow"><span class="rule" aria-hidden="true"></span> Confirmação de presença</p>
           <h2 id="titulo-presenca">Você vem <em>celebrar?</em></h2>
+          <div class="countdown" role="timer" aria-label="Contagem regressiva para o casamento" hidden>
+            <div><strong data-countdown="days">00</strong><span>Dias</span></div>
+            <div><strong data-countdown="hours">00</strong><span>Horas</span></div>
+            <div><strong data-countdown="minutes">00</strong><span>Minutos</span></div>
+            <div><strong data-countdown="seconds">00</strong><span>Segundos</span></div>
+          </div>
           <p id="rsvp-note">Este formulário é uma demonstração. As respostas não são enviadas nem salvas. Use um nome fictício para testar.</p>
         </div>
         <form class="rsvp-form" aria-describedby="rsvp-note" data-reveal>
@@ -162,7 +170,6 @@
     <a class="monogram" href="#inicio" aria-label="Angela Izabela e Luis Filipe, início do convite">
       <img src="assets/AeL_Monograma_vinho.png" width="640" height="640" alt="">
     </a>
-    <p>Prévia do convite</p>
     <a class="back-top" href="#inicio">Voltar ao topo <span aria-hidden="true">↑</span></a>
     <p class="closing-message">Queremos celebrar o nosso casamento com as pessoas que fazem parte da nossa história.</p>
   </footer>

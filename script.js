@@ -1,3 +1,13 @@
+const isReload = performance.getEntriesByType('navigation')[0]?.type === 'reload';
+if (isReload && (!location.hash || location.hash === '#inicio')) {
+  const previousRestoration = history.scrollRestoration;
+  history.scrollRestoration = 'manual';
+  window.addEventListener('pageshow', () => {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    history.scrollRestoration = previousRestoration;
+  }, { once: true });
+}
+
 const form = document.querySelector('.rsvp-form');
 const guestName = document.querySelector('#guest-name');
 const status = form.querySelector('.form-status');
@@ -57,16 +67,46 @@ form.addEventListener('submit', (event) => {
 
 submit.disabled = false;
 
+const countdown = document.querySelector('.countdown');
+const weddingTime = Date.parse(document.querySelector('#data-casamento').dateTime);
+const countdownUnits = [
+  ['days', 86400],
+  ['hours', 3600],
+  ['minutes', 60],
+  ['seconds', 1],
+].map(([unit, seconds]) => [countdown.querySelector(`[data-countdown="${unit}"]`), seconds]);
+
+function updateCountdown() {
+  let remaining = Math.max(0, Math.ceil((weddingTime - Date.now()) / 1000));
+  const active = remaining > 0;
+  for (const [element, unit] of countdownUnits) {
+    element.textContent = String(Math.floor(remaining / unit)).padStart(2, '0');
+    remaining %= unit;
+  }
+  return active;
+}
+
+if (Number.isFinite(weddingTime)) {
+  const active = updateCountdown();
+  countdown.hidden = false;
+  if (active) {
+    const timer = setInterval(() => {
+      if (!updateCountdown()) clearInterval(timer);
+    }, 1000);
+  }
+}
+
 const photoViewer = document.querySelector('#foto-ampliada');
 const galleryStrip = document.querySelector('#faixa-galeria');
 const galleryControls = document.querySelector('.gallery-controls');
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 galleryControls.addEventListener('click', (event) => {
   const button = event.target.closest('[data-gallery-step]');
   if (!button) return;
   galleryStrip.scrollBy({
     left: Number(button.dataset.galleryStep) * galleryStrip.clientWidth * 0.8,
-    behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+    behavior: reducedMotion.matches ? 'auto' : 'smooth',
   });
 });
 galleryControls.hidden = false;
