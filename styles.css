@@ -461,12 +461,14 @@ html:has(.photo-viewer[open]) { overflow: hidden; }
   .photo-viewer[open] .photo-stage img { animation: photo-enlarge 340ms cubic-bezier(.22, 1, .36, 1); }
   .photo-viewer[open]::backdrop { animation: photo-backdrop 240ms ease-out; }
 
-  @supports (view-timeline-name: --cover-scroll) {
-    .cover { view-timeline-name: --cover-scroll; }
-    .cover-frame::after {
-      animation: lilies-enter 1.25s ease-in-out both, lilies-drift auto linear both;
-      animation-timeline: auto, --cover-scroll;
-      animation-range: normal, entry 0% exit 100%;
+  @media (width > 40rem) {
+    @supports (view-timeline-name: --cover-scroll) {
+      .cover { view-timeline-name: --cover-scroll; }
+      .cover-frame::after {
+        animation: lilies-enter 1.25s ease-in-out both, lilies-drift auto linear both;
+        animation-timeline: auto, --cover-scroll;
+        animation-range: normal, entry 0% exit 100%;
+      }
     }
   }
 }
@@ -551,7 +553,6 @@ html:has(.photo-viewer[open]) { overflow: hidden; }
   .hero {
     grid-template-rows: minmax(0, 1fr);
     height: 100svh;
-    height: 100dvh;
     border-block-start: 1px solid var(--gold-line);
   }
   .cover-frame { height: 100%; }
