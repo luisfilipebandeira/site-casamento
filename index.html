@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Convite de casamento de Angela Izabela e Luis Filipe, em 22 de maio de 2027.">
+  <title>Angela Izabela e Luis Filipe | Convite de casamento</title>
+  <link rel="icon" type="image/png" href="assets/AeL_Monograma_vinho.png">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body id="inicio">
+  <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+
+  <main id="conteudo" tabindex="-1">
+    <section class="hero" aria-labelledby="nomes" tabindex="-1">
+      <div class="hero-title">
+        <p class="eyebrow"><span class="rule" aria-hidden="true"></span> O convite de casamento</p>
+        <h1 id="nomes" class="monogram hero-monogram">
+          <img src="assets/AeL_Monograma_vinho.png" width="640" height="640" alt="">
+          <span>Angela Izabela <em>e</em> Luis Filipe</span>
+        </h1>
+      </div>
+
+      <figure class="cover">
+        <picture class="cover-frame">
+          <source media="(max-width: 40rem)" srcset="assets/fotos-web/capa-vertical.jpg" width="1200" height="1800">
+          <img src="assets/fotos-web/capa.jpg" width="1800" height="1200" fetchpriority="high" alt="O casal em um terraço com vista panorâmica da cidade.">
+        </picture>
+      </figure>
+    </section>
+
+    <header class="site-header-bar" role="banner">
+      <div class="site-header shell">
+        <button class="menu-toggle" type="button" aria-label="Menu de navegação" aria-expanded="false" aria-controls="navegacao" hidden>
+          <span class="menu-icon" aria-hidden="true"></span>
+        </button>
+        <a class="monogram" href="#inicio" aria-label="Angela Izabela e Luis Filipe, início do convite">
+          <img src="assets/AeL_Monograma_vinho.png" width="640" height="640" alt="">
+        </a>
+        <nav id="navegacao" aria-label="Navegação principal">
+          <a href="#historia">Nossa história</a>
+          <a href="#galeria">Galeria</a>
+          <a href="#evento">O casamento</a>
+          <a class="nav-rsvp" href="#presenca">Confirmar presença <span aria-hidden="true">↗</span></a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- HISTÓRIA: substitua os parágrafos, a foto e a descrição da foto. -->
+    <section class="story section" id="historia" aria-labelledby="titulo-historia">
+      <div class="shell story-grid">
+        <figure class="story-photo" data-reveal>
+          <a class="photo-link" href="assets/fotos-web/historia.jpg">
+            <img src="assets/fotos-web/historia.jpg" width="1240" height="1860" loading="lazy" alt="O casal abraçado e sorrindo em um jardim.">
+          </a>
+        </figure>
+        <div class="story-copy" data-reveal>
+          <p class="eyebrow"><span class="rule" aria-hidden="true"></span> Nossa história</p>
+          <h2 id="titulo-historia">De conversa <em>em conversa.</em></h2>
+          <p>Uma troca de mensagens despretensiosas virou, aos poucos, uma conversa de todos os dias. Desde então, fomos descobrindo a alegria de contar as pequenas coisas um ao outro. Com o tempo, a vontade de continuar a conversa cresceu junto com a vontade de dividir a vida.</p>
+          <p class="annotation">Sugestão de texto para revisão</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALERIA: as fotos são exibidas na proporção original. -->
+    <section class="gallery section shell" id="galeria" aria-labelledby="titulo-galeria">
+      <h2 id="titulo-galeria" data-reveal>Galeria de <em>fotos.</em></h2>
+      <div class="gallery-grid">
+        <a class="photo-link gallery-feature" href="assets/fotos-web/capa.jpg" data-reveal>
+          <img src="assets/fotos-web/capa.jpg" width="1800" height="1200" loading="lazy" decoding="async" alt="O casal, de costas, contempla a cidade do alto de um terraço.">
+        </a>
+        <a class="photo-link" href="assets/fotos-web/galeria-arquitetura.jpg" data-reveal>
+          <img src="assets/fotos-web/galeria-arquitetura.jpg" width="720" height="1080" loading="lazy" decoding="async" alt="O casal de mãos dadas sob uma fachada de curvas brancas.">
+        </a>
+        <a class="photo-link" href="assets/fotos-web/galeria-abraco.jpg" data-reveal>
+          <img src="assets/fotos-web/galeria-abraco.jpg" width="720" height="1080" loading="lazy" decoding="async" alt="O casal se abraça em uma fotografia em preto e branco.">
+        </a>
+        <a class="photo-link" href="assets/fotos-web/galeria-maos.jpg" data-reveal>
+          <img src="assets/fotos-web/galeria-maos.jpg" width="720" height="1080" loading="lazy" decoding="async" alt="As mãos do casal se encontram com as pontas dos dedos.">
+        </a>
+        <a class="photo-link" href="assets/fotos-web/galeria-terraco.jpg" data-reveal>
+          <img src="assets/fotos-web/galeria-terraco.jpg" width="720" height="1080" loading="lazy" decoding="async" alt="O casal abraçado e sorrindo para a câmera no terraço.">
+        </a>
+      </div>
+    </section>
+
+    <!-- EVENTO: atualize a data aqui e na capa, incluindo o atributo datetime. -->
+    <section class="event section shell" id="evento" aria-labelledby="titulo-evento">
+      <div class="event-heading" data-reveal>
+        <p class="eyebrow"><span class="rule" aria-hidden="true"></span> O casamento</p>
+        <h2 id="titulo-evento">O grande <em>dia.</em></h2>
+      </div>
+      <dl class="event-details" data-reveal>
+        <div>
+          <dt>Quando</dt>
+          <dd><time datetime="2027-05-22T16:30">22 de maio de 2027</time></dd>
+          <dd class="detail-note">Sábado, às 16h30</dd>
+        </div>
+        <div>
+          <dt>Onde</dt>
+          <dd>Estância Luz</dd>
+          <dd class="detail-note">Paraíso do Tocantins, TO · conforme o convite</dd>
+        </div>
+      </dl>
+      <section class="arrival" aria-labelledby="titulo-chegada" data-reveal>
+        <div class="arrival-copy">
+          <p class="eyebrow"><span class="rule" aria-hidden="true"></span> Rota para revisão</p>
+          <h3 id="titulo-chegada">Como <em>chegar</em></h3>
+          <p>A Estância Luz fica a cerca de 14 km de Paraíso do Tocantins. A rota mostrada tem 14,3 km.</p>
+          <p>Antes de sair, confira no Google Maps o ponto de chegada da rota.</p>
+          <a class="arrival-route" href="https://maps.app.goo.gl/rBoubT2bdy89vSaU7">Ver rota no Google Maps <span aria-hidden="true">↗</span></a>
+        </div>
+        <figure class="arrival-map">
+          <a class="photo-link" href="assets/rota-maps.png">
+            <img src="assets/rota-maps.png" width="1172" height="1052" loading="lazy" decoding="async" alt="Trajeto de 14,3 km de Paraíso do Tocantins até a Estância Luz, passando pela TO-080.">
+          </a>
+          <figcaption>Captura do Google Maps</figcaption>
+        </figure>
+      </section>
+    </section>
+
+    <!-- PRESENÇA: demonstração local; o formulário depende de uma integração para receber respostas. -->
+    <section class="rsvp section" id="presenca" aria-labelledby="titulo-presenca">
+      <div class="shell rsvp-grid">
+        <div class="rsvp-copy" data-reveal>
+          <p class="eyebrow"><span class="rule" aria-hidden="true"></span> Confirmação de presença</p>
+          <h2 id="titulo-presenca">Você vem <em>celebrar?</em></h2>
+          <p id="rsvp-note">Este formulário é uma demonstração. As respostas não são enviadas nem salvas. Use um nome fictício para testar.</p>
+        </div>
+        <form class="rsvp-form" aria-describedby="rsvp-note" data-reveal>
+          <label for="guest-name">Nome completo</label>
+          <input id="guest-name" type="text" placeholder="Ex.: Joana Silva" required maxlength="120">
+          <fieldset>
+            <legend>Você poderá comparecer?</legend>
+            <label class="option"><input type="radio" name="presenca" value="sim" required> Sim, estarei lá</label>
+            <label class="option"><input type="radio" name="presenca" value="nao" required> Não poderei ir</label>
+          </fieldset>
+          <button class="button" type="submit" disabled>Testar formulário <span aria-hidden="true">↗</span></button>
+          <noscript><p>Ative o JavaScript para testar o formulário.</p></noscript>
+          <p class="form-status" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer shell">
+    <a class="monogram" href="#inicio" aria-label="Angela Izabela e Luis Filipe, início do convite">
+      <img src="assets/AeL_Monograma_vinho.png" width="640" height="640" alt="">
+    </a>
+    <p>Prévia do convite</p>
+    <a class="back-top" href="#inicio">Voltar ao topo <span aria-hidden="true">↑</span></a>
+    <p class="closing-message">Queremos celebrar o nosso casamento com as pessoas que fazem parte da nossa história.</p>
+  </footer>
+
+  <dialog id="foto-ampliada" class="photo-viewer" aria-label="Foto ampliada">
+    <form method="dialog">
+      <button type="submit" class="photo-viewer-close" autofocus>Fechar <span aria-hidden="true">×</span></button>
+    </form>
+    <div class="photo-stage"></div>
+  </dialog>
+</body>
+</html>
