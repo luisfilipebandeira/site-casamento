@@ -6,7 +6,9 @@ Convite de casamento para celebrar com as pessoas que fazem parte da nossa hist�
 
 [**Abrir o convite ↗**](https://luisfilipebandeira.github.io/site-casamento/) · [**Ver a lista de presentes ↗**](https://luisfilipebandeira.github.io/site-casamento/presentes.html)
 
-<img src="assets/fotos-web/capa.jpg" alt="Angela e Luis em um terraço com vista panorâmica da cidade" width="100%">
+<img src="docs/prints/capa-desktop.jpg" alt="Captura da capa no desktop, com uma ilustração em aquarela do casal em um terraço" width="100%">
+
+*Captura da interface com ilustração gerada por IA para a demonstração.*
 
 ## O que tem no convite
 
@@ -25,9 +27,9 @@ A navegação aparece depois da capa, e as animações respeitam a preferência 
 
 A papelaria do casamento inspirou a textura suave, os filetes dourados, os títulos em ameixa e os lírios que alternam de lado ao longo do convite.
 
-| Capa no celular | Nossa história |
-| :---: | :---: |
-| <img src="assets/fotos-web/capa-vertical.jpg" alt="Foto vertical do casal de mãos dadas no terraço, usada na capa do celular" width="250"> | <img src="assets/fotos-web/historia.jpg" alt="Retrato do casal abraçado no jardim, usado na seção Nossa história" width="250"> |
+<img src="docs/prints/capa-mobile.jpg" alt="Captura da capa no celular, com uma ilustração em aquarela do casal de mãos dadas" width="250">
+
+*Vista no celular. As ilustrações foram criadas com ImageGen no estilo de aquarela e lápis de cor sobre papel, com céu suave e o casal em um terraço.*
 
 ## Rodar localmente
 
