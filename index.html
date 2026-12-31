@@ -8,6 +8,8 @@
   <link rel="icon" type="image/png" href="assets/AeL_Monograma_vinho.png">
   <link rel="stylesheet" href="styles.css">
   <script src="script.js" defer></script>
+  <script src="presentes-firestore.js" defer></script>
+  <script src="presentes.js" defer></script>
 </head>
 <body id="inicio">
   <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
@@ -42,6 +44,7 @@
           <a href="#historia">Nossa história</a>
           <a href="#galeria">Galeria</a>
           <a href="#evento">O casamento</a>
+          <a href="#presentes">Presentes</a>
           <a class="nav-rsvp" href="#presenca">Confirmar presença <span aria-hidden="true">↗</span></a>
         </nav>
       </div>
@@ -134,6 +137,17 @@
           <figcaption>Captura do Google Maps</figcaption>
         </figure>
       </section>
+    </section>
+
+    <section class="gifts section shell" id="presentes" aria-labelledby="titulo-presentes">
+      <div class="event-heading" data-reveal>
+        <h2 id="titulo-presentes">Sugestões de <em>presentes</em></h2>
+        <p class="gifts-intro">O que mais queremos é celebrar com você. Se quiser nos presentear, estas são algumas ideias para a nossa casa.</p>
+      </div>
+      <!-- Itens de exemplo. Substitua pela lista definitiva do casal. -->
+      <ul class="gift-list" aria-label="Lista de presentes" data-gift-list data-limit="3" data-reveal></ul>
+      <noscript><p class="gifts-note">Ative o JavaScript para ver os itens.</p></noscript>
+      <p class="gift-actions" data-reveal><a class="button" href="presentes.html">Ver ideias de presentes <span aria-hidden="true">↗</span></a></p>
     </section>
 
     <!-- PRESENÇA: demonstração local; o formulário depende de uma integração para receber respostas. -->
